@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Weather Tesla UI Pro</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0b0b0f" />
+</head>
+<body>
+  <video class="weather-video" id="weatherVideo" autoplay muted loop playsinline>
+    <source src="videos/clear.mp4" type="video/mp4" />
+  </video>
+
+  <div class="video-overlay"></div>
+  <div class="bg-grid"></div>
+  <canvas id="rainCanvas"></canvas>
+
+  <audio id="rainAudio" loop>
+    <source src="audio/rain.mp3" type="audio/mpeg" />
+  </audio>
+
+  <main class="app">
+    <section class="hero">
+      <div class="top-row">
+        <div>
+          <p class="label">Current Location</p>
+          <h1 id="cityName">--</h1>
+        </div>
+
+        <div class="top-actions">
+          <button class="icon-btn" id="soundBtn" title="Toggle rain sound">
+            <i class="ri-volume-up-line"></i>
+          </button>
+
+          <button class="icon-btn" id="locateBtn" title="Use my location">
+            <i class="ri-navigation-line"></i>
+          </button>
+        </div>
+      </div>
+
+      <p class="date" id="date"></p>
+
+      <div class="temp-row">
+        <div class="temp-wrap">
+          <h2 id="temp">--°</h2>
+          <p id="desc">Loading...</p>
+        </div>
+        <div class="status-dot"></div>
+      </div>
+    </section>
+
+    <section class="metrics">
+      <div class="metric-card">
+        <div class="metric-icon"><i class="ri-drop-line"></i></div>
+        <div>
+          <p class="metric-value" id="humidity">--%</p>
+          <p class="metric-label">Humidity</p>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-icon"><i class="ri-windy-line"></i></div>
+        <div>
+          <p class="metric-value" id="wind">-- km/h</p>
+          <p class="metric-label">Wind</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="forecast-section">
+      <div class="section-head">
+        <span>3-Day Forecast</span>
+      </div>
+      <div class="forecast" id="forecast"></div>
+    </section>
+
+    <section class="chart-panel">
+      <div class="section-head">
+        <span>Weather Analytics</span>
+      </div>
+      <canvas id="tempChart"></canvas>
+    </section>
+
+    <section class="search-panel">
+      <div class="search">
+        <i class="ri-search-line search-icon"></i>
+        <input type="text" id="city" placeholder="Search city..." autocomplete="off" />
+        <button id="submit">Go</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="loader" id="loader"></div>
+  <button id="installBtn" class="install-btn">Install App</button>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
